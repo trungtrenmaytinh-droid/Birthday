@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday Minh Hùng 🎂</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎂</text></svg>">
+<style>
+:root{--bg1:#ffe4ec;--bg2:#fff3e0;--card:#ffffffcc;--text:#4a2338;--muted:#8a5a70;--accent:#e91e63;--accent2:#ff9800;--line:#f3c1d3;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg1:#2a1020;--bg2:#1a1030;--card:#3a1c3099;--text:#ffe8f1;--muted:#d9a9c0;--accent:#ff5c93;--accent2:#ffb74d;--line:#6b3354}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--text);font-family:"Quicksand","Segoe UI",system-ui,sans-serif;text-align:center;overflow-x:hidden}
+main{max-width:520px;margin:0 auto;padding:24px 16px 40px}
+h1{font-size:clamp(1.6rem,6vw,2.3rem);margin:8px 0 4px;color:var(--accent)}
+.sub{color:var(--muted);margin:0 0 14px}
+.stage{margin:10px auto;max-width:360px;cursor:pointer}
+svg{width:100%;height:auto;display:block}
+.flame{transform-origin:center bottom;animation:fl .35s infinite alternate ease-in-out;transition:opacity .5s,transform .5s}
+.flame:nth-of-type(2n){animation-duration:.45s}
+@keyframes fl{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.88,1.12) rotate(3deg)}}
+.out .flame{opacity:0;transform:scale(0);animation:none}
+.smoke{opacity:0}
+.out .smoke{animation:sm 1.8s ease-out forwards}
+@keyframes sm{0%{opacity:.7;transform:translateY(0)}100%{opacity:0;transform:translateY(-40px)}}
+button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:12px 26px;margin:6px;cursor:pointer;color:#fff;background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 6px 16px #e91e6344;transition:transform .15s}
+button:active{transform:scale(.95)}
+button.ghost{background:var(--card);color:var(--text);box-shadow:none;border:2px solid var(--line)}
+[hidden]{display:none!important}
+.wish{margin:18px auto 0;padding:22px 20px;border-radius:22px;background:var(--card);border:2px solid var(--line);backdrop-filter:blur(6px);animation:pop .5s ease}
+.wish p{font-size:1.15rem;line-height:1.7;margin:0 0 10px}
+.wish small{color:var(--muted)}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+.intro{max-width:420px;margin:0 auto;padding:12vh 20px 40px;animation:pop .6s ease}
+.intro .big{font-size:4rem;margin:0}
+.intro input{font:inherit;font-size:1.3rem;text-align:center;letter-spacing:2px;padding:12px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--text);width:min(260px,100%);outline:none}
+.intro input:focus{border-color:var(--accent)}
+.err{color:var(--accent);min-height:1.5em;margin:6px 0 0;font-weight:600}
+.shake{animation:shk .4s}
+@keyframes shk{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+canvas{position:fixed;inset:0;pointer-events:none;width:100%;height:100%;z-index:5}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<section class="intro" id="intro">
+<p class="big">🎁</p>
+<h1>Hãy nhập ngày hôm nay</h1>
+<p class="sub">Nhập đúng ngày để mở món quà nhé! (ví dụ: 01/01)</p>
+<input id="date" inputmode="numeric" placeholder="dd/mm" maxlength="10" autocomplete="off" aria-label="Ngày hôm nay">
+<p class="err" id="err"></p>
+<button id="go">🔓 Mở quà</button>
+</section>
+<main id="app" hidden>
+<h1>🎉 Chúc mừng sinh nhật Hùng! 🎉</h1>
+<p class="sub" id="sub">Hãy ước một điều thật đẹp rồi thổi nến nhé!</p>
+<div class="stage" id="stage">
+<svg viewBox="0 0 300 260" role="img" aria-label="Bánh kem sinh nhật">
+<ellipse cx="150" cy="238" rx="125" ry="14" fill="#00000022"/>
+<rect x="45" y="170" width="210" height="62" rx="10" fill="#f8bbd0"/>
+<rect x="65" y="118" width="170" height="56" rx="10" fill="#fff0f5" stroke="#f3c1d3"/>
+<path d="M45 178q15 18 30 0t30 0 30 0 30 0 30 0 30 0 30 0v-8H45z" fill="#fff"/>
+<path d="M65 126q14 16 28 0t28 0 28 0 28 0 28 0 28 0v-8H65z" fill="#f48fb1"/>
+<circle cx="90" cy="205" r="5" fill="#e91e63"/><circle cx="130" cy="212" r="5" fill="#ffb300"/><circle cx="170" cy="205" r="5" fill="#e91e63"/><circle cx="210" cy="212" r="5" fill="#ffb300"/>
+<g id="candles"></g>
+</svg>
+</div>
+<button id="blow">🌬️ Thổi nến</button>
+<button id="relight" class="ghost" hidden>🔥 Thắp lại nến</button>
+<div id="after" hidden>
+<button id="show">💌 Xem lời chúc của Trung</button>
+</div>
+<div class="wish" id="wish" hidden>
+<p>Tada ✨ Hí lu Hùng, hôm nay là ngày 02 tháng 12. Nhân dịp sinh nhật Hùng, Trung chúc Hùng có cuộc đời thật nhiều niềm vui, tràn đầy sức khoẻ, ngày càng học giỏi và thành công hơn nữa.</p>
+<p><b>Happy birthday my friend 🍀</b></p>
+<small>— Trung —</small>
+</div>
+</main>
+<script>
+(function(){
+var colors=["#ef5350","#42a5f5","#66bb6a","#ffca28","#ab47bc"];
+var g=document.getElementById("candles"),html="";
+for(var i=0;i<5;i++){var x=85+i*32;
+html+='<rect x="'+(x-4)+'" y="84" width="8" height="38" rx="2" fill="'+colors[i]+'"/>'+
+'<g><path class="flame" d="M'+x+' 62c8 10 8 18 0 22-8-4-8-12 0-22z" fill="#ffb300"/><path class="flame" d="M'+x+' 70c4 5 4 9 0 11-4-2-4-6 0-11z" fill="#fff59d"/></g>'+
+'<path class="smoke" d="M'+x+' 80q-6-10 0-18t0-16" stroke="#999" stroke-width="2" fill="none"/>';}
+g.innerHTML=html;
+var $=function(id){return document.getElementById(id)};
+var stage=$("stage"),blown=false;
+function blow(){if(blown)return;blown=true;stage.classList.add("out");
+$("blow").hidden=true;$("relight").hidden=false;$("after").hidden=false;
+$("sub").textContent="Điều ước của Hùng sẽ thành sự thật! ✨";confetti()}
+$("blow").onclick=blow;
+stage.onclick=blow;
+$("relight").onclick=function(){blown=false;stage.classList.remove("out");
+$("blow").hidden=false;$("relight").hidden=true;$("after").hidden=true;$("wish").hidden=true;
+$("sub").textContent="Hãy ước một điều thật đẹp rồi thổi nến nhé!"};
+$("show").onclick=function(){$("wish").hidden=false;$("wish").scrollIntoView({behavior:"smooth",block:"center"});confetti()};
+var tries=0;
+function check(){var v=$("date").value.trim().replace(/[.\-\s]+/g,"/");var m=v.match(/^(\d{1,2})\/(\d{1,2})(\/\d{2,4})?$/);
+if(m&&+m[1]===2&&+m[2]===12){$("intro").hidden=true;$("app").hidden=false;confetti();return}
+tries++;$("err").textContent=tries>=3?"Gợi ý: hôm nay là ngày 02 tháng 12 đó 😉":"Chưa đúng rồi, thử lại nhé! 🤔";
+var d=$("date");d.classList.remove("shake");void d.offsetWidth;d.classList.add("shake")}
+$("go").onclick=check;
+$("date").addEventListener("keydown",function(e){if(e.key==="Enter")check()});
+var cv=$("cv"),cx=cv.getContext("2d"),ps=[],run=false;
+function size(){cv.width=innerWidth;cv.height=innerHeight}
+size();addEventListener("resize",size);
+function confetti(){var c=["#e91e63","#ffc107","#03a9f4","#4caf50","#9c27b0","#ff5722"];
+for(var i=0;i<140;i++)ps.push({x:innerWidth/2,y:innerHeight*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*14-3,s:Math.random()*7+4,c:c[i%6],r:Math.random()*6,l:160+Math.random()*60});
+if(!run){run=true;tick()}}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);
+ps=ps.filter(function(p){return p.l-->0});
+ps.forEach(function(p){p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=.2;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()});
+if(ps.length)requestAnimationFrame(tick);else{run=false;cx.clearRect(0,0,cv.width,cv.height)}}
+})();
+</script>
+</body>
+</html>
